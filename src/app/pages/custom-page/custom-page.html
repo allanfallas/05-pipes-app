@@ -1,0 +1,95 @@
+<section class="mb-5">
+  <h1>
+    Pipes personalizados
+  </h1>
+  <h1>
+    Pipes NO incluidos en Angular
+  </h1>
+</section>
+
+
+<div class="stats shadow">
+  <div class="stat">
+    <div class="stat-title">ToggleCase Pipe</div>
+    <div class="stat-value">{{name() | toggleCase : toggled()}}</div>
+    <div class="stat-desc">{{name()}}</div>
+    <button class="btn btn-primary" (click)="toggleCasePipe()">ToggleCase</button>
+  </div>
+
+</div>
+
+<div class="divder my-2"></div>
+
+<div>
+  <h1 class="text-2xl font-bold">Filtrando por: {{searchQuery()}}. Ordenando por {{sortBy()}} </h1>
+
+  <div class="flex gap-2 justify-end w-full">
+
+    <input type="text" class="input input-bordered w-full max-w-xs" placeholder="Buscar Heroe" #txtSearch
+      (input)="searchQuery.set(txtSearch.value)" />
+
+      <div class="flex flex-1"></div>
+
+    <button (click)="sortBy.set('name')" class="btn btn-primary">
+      Por nombre
+    </button>
+
+
+    <button (click)="sortBy.set('canFly')" class="btn btn-accent">
+      Por volar
+    </button>
+
+
+    <button (click)="sortBy.set('color')" class="btn btn-accent">
+      Por color
+    </button>
+
+
+    <button (click)="sortBy.set('creator')" class="btn btn-secondary">
+      Por creador
+    </button>
+
+
+  </div>
+
+</div>
+
+<div class="overflow-x-auto w-full">
+  <table class="table table-xs w-full">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Puede volar</th>
+        <th>Color</th>
+        <th>Creador</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (hero of heroes() | heroFilter:searchQuery() | heroSortBy:sortBy(); track hero.id; let i = $index)
+      {
+      <tr>
+        <th>{{ i + 1}}</th>
+        <th>{{hero.name}}</th>
+        <th>
+
+          <span class="text-xs w-44" [class.text-success]="hero.canFly" [class.text-warning]="!hero.canFly">
+
+            {{hero.canFly | canFly}}
+
+          </span>
+
+
+        </th>
+        <th>
+          <span [style.color]="hero.color | heroTextColor">
+            {{hero.color | heroColor | titlecase}}
+          </span>
+        </th>
+        <th>{{hero.creator | heroCreator}}</th>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

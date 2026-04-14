@@ -1,0 +1,34 @@
+<section>
+    <h1>
+        Pipes Numericos
+    </h1>
+    <h1>
+        Pipes incluidos en Angular
+    </h1>
+</section>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow">
+    <div class="stat">
+        <div class="stat-title">Decimal</div>
+        <div class="stat-value">{{totalSell() | number : "1.1-2"}}</div>
+        <div class="stat-desc">{{totalSell()}}</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-title">Decimal</div>
+        <div class="stat-value">{{totalSell() | number : "1.1-2"}}</div>
+        <div class="stat-desc">{{totalSell()}}</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-title">Currency</div>
+        <div class="stat-value">{{totalSell() | currency : "CAD" : "symbol-narrow" : "1.1-4"}}</div>
+        <div class="stat-desc">{{totalSell()}}</div>
+    </div>
+
+    <div class="stat">
+        <div class="stat-title">Percent</div>
+        <div class="stat-value">{{percent() | percent : "1.1-2"}}</div>
+        <div class="stat-desc">{{percent()}}</div>
+    </div>
+</div>
